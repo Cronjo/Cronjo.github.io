@@ -10,7 +10,7 @@
           rel="stylesheet" />
 </head>
 <body>
-    <!-- Pista 3D (0vh a 300vh): Cubículo -> Zoom -> Pantalla del monitor -->
+    <!-- Pista 3D (0vh a 300vh): Cubículo -> Zoom al portal (visor VR, maqueta, lente, pantalla) -->
     <div class="scroll-track" id="scroll-track">
         <main class="sticky-stage">
             <header class="mega-header" id="mega-header">
@@ -40,25 +40,50 @@
 
             <div id="canvas-container"></div>
 
-            <!-- Interfaz dentro del monitor 3D -->
-            <section class="monitor-overlay" id="monitor-overlay" aria-hidden="true">
-                <div class="crt-screen" id="crt-screen">
-                    <div class="crt-header">
-                        <span id="crt-path">CRONJO-OS v1.0 :: ESTACION_01</span>
-                        <button class="crt-close" id="crt-exit">[ ↑ SUBIR AL CUBÍCULO ]</button>
+            <!-- Portal Fade-In Black a pantalla completa al atravesar el objeto 3D -->
+            <section class="portal-overlay" id="portal-overlay" aria-hidden="true">
+                <div class="portal-container">
+                    <div class="portal-topbar">
+                        <span class="portal-breadcrumb" id="portal-path">PORTAL 01 // VISOR VR</span>
+                        <button class="portal-exit-btn" id="portal-exit">↑ SALIR AL CUBÍCULO</button>
                     </div>
 
-                    <div class="crt-body">
-                        <div class="crt-sidebar">
-                            <p class="crt-label">// ESTACIONES:</p>
-                            <button class="crt-tab active" data-station="0">&gt; 01. VR / AR & GAMES</button>
-                            <button class="crt-tab" data-station="1">&gt; 02. MODELADO 3D & ARCHVIZ</button>
-                            <button class="crt-tab" data-station="2">&gt; 03. AUDIOVISUAL & MOTION</button>
-                            <button class="crt-tab" data-station="3">&gt; 04. WEB & UX/UI</button>
-                        </div>
+                    <div class="portal-main">
+                        <!-- Selector lateral de los 4 portales -->
+                        <aside class="portal-nav">
+                            <span class="portal-nav-label">EXPLORAR PORTALES</span>
+                            <button class="portal-tab active" data-station="0">
+                                <span class="tab-num">01</span>
+                                <span>VR / AR & Games</span>
+                            </button>
+                            <button class="portal-tab" data-station="1">
+                                <span class="tab-num">02</span>
+                                <span>Modelado 3D & ArchViz</span>
+                            </button>
+                            <button class="portal-tab" data-station="2">
+                                <span class="tab-num">03</span>
+                                <span>Audiovisual & Motion</span>
+                            </button>
+                            <button class="portal-tab" data-station="3">
+                                <span class="tab-num">04</span>
+                                <span>Web & UX/UI</span>
+                            </button>
+                        </aside>
 
-                        <div class="crt-content" id="crt-content">
-                            <!-- Lista de proyectos clicables -->
+                        <!-- Lista editorial de proyectos dentro del espacio negro -->
+                        <div class="portal-projects-area">
+                            <div class="portal-area-head">
+                                <h2 id="portal-area-title">VR / AR & Videojuegos</h2>
+                                <p id="portal-area-subtitle">Selecciona un proyecto o desliza hacia abajo para abrir el caso de estudio.</p>
+                            </div>
+
+                            <div class="portal-project-list" id="portal-project-list">
+                                <!-- Se llena dinámicamente -->
+                            </div>
+
+                            <div class="portal-scroll-cue" id="portal-scroll-cue">
+                                <span>DESLIZA HACIA ABAJO PARA ABRIR EL MICROSITIO DEL PROYECTO ↓</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -69,7 +94,7 @@
                 <div class="hud-info">
                     <span class="hud-tag" id="hud-tag">ESTACIÓN 01 / 04</span>
                     <h2 id="hud-title">VR / AR & Videojuegos</h2>
-                    <p id="hud-desc">Gira el cubículo para elegir estación y haz scroll para entrar.</p>
+                    <p id="hud-desc">Gira el cubículo y haz scroll para entrar por el visor VR.</p>
                 </div>
                 <div class="hud-controls">
                     <button class="rot-btn" data-angle="0">01. XR / Games</button>
@@ -80,7 +105,7 @@
             </aside>
 
             <footer class="tools-bar" id="tools-bar">
-                <span class="tools-label">CORE STACK — HAZ SCROLL PARA EXPLORAR LA PANTALLA:</span>
+                <span class="tools-label">CORE STACK — HAZ SCROLL PARA ENTRAR EN CADA PORTAL:</span>
                 <div class="tools-list">
                     <span>BLENDER</span>
                     <span>UNITY 3D</span>
@@ -94,11 +119,11 @@
         </main>
     </div>
 
-    <!-- Micrositio plano del proyecto (estilo editorial de tu referencia) -->
+    <!-- Micrositio plano en blanco del proyecto -->
     <section class="project-showcase hidden" id="project-showcase">
         <div class="showcase-top-bar">
-            <span class="showcase-hint">↑ HAZ SCROLL HACIA ARRIBA PARA VOLVER AL MONITOR</span>
-            <button class="back-monitor-btn" id="back-to-monitor">← VOLVER AL MONITOR</button>
+            <span class="showcase-hint">↑ SUBE CON EL SCROLL PARA VOLVER AL PORTAL</span>
+            <button class="back-monitor-btn" id="back-to-portal">← VOLVER AL PORTAL</button>
         </div>
 
         <div class="showcase-header">
@@ -107,22 +132,13 @@
             </div>
 
             <div class="showcase-meta-col">
-                <div class="showcase-disciplines" id="showcase-disciplines">
-                    <span>UNITY 3D</span>
-                    <span>C#</span>
-                    <span>VR DESIGN</span>
-                </div>
-                <p class="showcase-summary" id="showcase-summary">
-                    Descripción detallada del proyecto, el reto resuelto y las herramientas aplicadas.
-                </p>
-                <a href="#" target="_blank" class="showcase-cta" id="showcase-cta">VER DEMO / REPOSITORIO ↗</a>
+                <div class="showcase-disciplines" id="showcase-disciplines"></div>
+                <p class="showcase-summary" id="showcase-summary"></p>
+                <a href="#" target="_blank" class="showcase-cta" id="showcase-cta">VER PROYECTO / DEMO ↗</a>
             </div>
         </div>
 
-        <!-- Cuadrícula de 3 tarjetas visuales (como en la imagen de referencia) -->
-        <div class="showcase-gallery" id="showcase-gallery">
-            <!-- Se llena dinámicamente con 3 paneles visuales del proyecto -->
-        </div>
+        <div class="showcase-gallery" id="showcase-gallery"></div>
     </section>
 
     <script type="module" src="/src/main.js"></script>
