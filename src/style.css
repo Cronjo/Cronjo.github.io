@@ -1,9 +1,11 @@
 :root {
-    --bg-color: #f3ebff;
-    --text-dark: #111115;
-    --text-muted: #524d5c;
-    --accent: #7c3aed;
-    --card-bg: rgba(255, 255, 255, 0.85);
+    --crimson: #8C030E;
+    --black: #000000;
+    --white: #FFFFFF;
+    --orange: #FE8141;
+    --vermilion: #D90908;
+    --glass-dark: rgba(0, 0, 0, 0.48);
+    --glass-border: rgba(255, 255, 255, 0.22);
 }
 
 * {
@@ -17,8 +19,8 @@ html {
 }
 
 body {
-    background-color: var(--bg-color);
-    color: var(--text-dark);
+    background-color: var(--black);
+    color: var(--white);
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
 }
@@ -29,6 +31,7 @@ body {
     position: relative;
 }
 
+/* Degradado atmosférico idéntico a tu referencia con tu paleta exacta */
 .sticky-stage {
     position: sticky;
     top: 0;
@@ -39,6 +42,7 @@ body {
     justify-content: space-between;
     padding: 1.2rem 2.5rem;
     overflow: hidden;
+    background: radial-gradient(circle at 12% 8%, #000000 0%, rgba(0, 0, 0, 0.85) 24%, transparent 55%), radial-gradient(circle at 88% 38%, #FE3925 0%, rgba(254, 57, 37, 0.45) 45%, transparent 72%), radial-gradient(circle at 52% 96%, #FE8141 0%, #FE3925 45%, #8C030E 82%, #000000 100%);
 }
 
 .mega-header {
@@ -57,6 +61,8 @@ body {
     justify-content: space-between;
     width: 100%;
     text-transform: uppercase;
+    color: var(--white);
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 .title-badge {
@@ -66,10 +72,11 @@ body {
     width: clamp(3rem, 6.8vw, 6.8rem);
     height: clamp(3rem, 6.8vw, 6.8rem);
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, #a78bfa, #4c1d95);
-    color: #fff;
+    background: radial-gradient(circle at 30% 30%, var(--orange), var(--vermilion) 58%, var(--black));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--white);
     font-size: clamp(1.2rem, 2.5vw, 2.5rem);
-    box-shadow: 0 10px 25px rgba(76, 29, 149, 0.25);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
 }
 
 .top-nav {
@@ -82,32 +89,34 @@ body {
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    transition: color 0.25s ease, background-color 0.25s ease, padding 0.25s ease;
+    transition: background-color 0.25s ease, padding 0.25s ease, border-color 0.25s ease;
     will-change: transform;
 }
 
     .top-nav.docked-top {
-        background: rgba(243, 235, 255, 0.85);
-        backdrop-filter: blur(10px);
-        padding: 1rem 1rem;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(12px);
+        padding: 0.55rem 1.2rem;
         border-radius: 999px;
-        box-shadow: 0 4px 16px rgba(17, 17, 21, 0.08);
+        border: 1px solid var(--glass-border);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    .nav-links {
+.nav-links {
     display: flex;
     gap: 1.5rem;
-    }
+}
 
-    .top-nav a {
+.top-nav a {
     text-decoration: none;
-    color: var(--text-dark);
-    transition: opacity 0.2s;
-    }
+    color: var(--white);
+    transition: color 0.2s, opacity 0.2s;
+}
 
     .top-nav a:hover {
-        opacity: 0.6;
+        color: var(--orange);
     }
+
 .intro-copy {
     z-index: 10;
     text-align: center;
@@ -121,6 +130,15 @@ body {
         font-family: 'Instrument Serif', serif;
         font-size: clamp(1.45rem, 2.5vw, 2.15rem);
         line-height: 1.15;
+        color: rgba(255, 255, 255, 0.94);
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro-copy em {
+        color: #ffffff;
+        text-decoration: underline;
+        text-decoration-color: rgba(255, 255, 255, 0.45);
+        text-underline-offset: 4px;
     }
 
 #canvas-container {
@@ -158,11 +176,11 @@ body {
 .crt-screen {
     width: min(920px, 92vw);
     height: min(560px, 76vh);
-    background: #141c18;
-    border: 14px solid #e4e4e7;
+    background: #070304;
+    border: 12px solid rgba(255, 255, 255, 0.88);
     border-radius: 22px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(0, 0, 0, 0.85);
-    color: #86efac;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), inset 0 0 50px rgba(140, 3, 14, 0.35);
+    color: var(--orange);
     font-family: 'JetBrains Mono', monospace;
     display: flex;
     flex-direction: column;
@@ -183,24 +201,26 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 0.85rem 1.2rem;
-    border-bottom: 1px solid rgba(134, 239, 172, 0.25);
+    border-bottom: 1px solid rgba(254, 129, 65, 0.28);
     font-size: 0.78rem;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(140, 3, 14, 0.28);
+    color: var(--white);
 }
 
 .crt-close {
     background: transparent;
-    border: 1px solid #86efac;
-    color: #86efac;
+    border: 1px solid var(--vermilion);
+    color: var(--orange);
     font-family: inherit;
     font-size: 0.72rem;
     padding: 0.25rem 0.6rem;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
     .crt-close:hover {
-        background: #86efac;
-        color: #141c18;
+        background: var(--vermilion);
+        color: var(--white);
     }
 
 .crt-body {
@@ -211,7 +231,7 @@ body {
 }
 
 .crt-sidebar {
-    border-right: 1px solid rgba(134, 239, 172, 0.2);
+    border-right: 1px solid rgba(254, 129, 65, 0.22);
     padding: 1.2rem 0.9rem;
     display: flex;
     flex-direction: column;
@@ -222,24 +242,27 @@ body {
     font-size: 0.7rem;
     opacity: 0.65;
     margin-bottom: 0.4rem;
+    color: var(--white);
 }
 
 .crt-tab {
     background: transparent;
     border: none;
-    color: #86efac;
+    color: var(--white);
     font-family: inherit;
     font-size: 0.76rem;
     text-align: left;
     padding: 0.55rem 0.6rem;
     cursor: pointer;
-    opacity: 0.7;
+    opacity: 0.68;
     border-radius: 4px;
+    transition: all 0.2s ease;
 }
 
     .crt-tab:hover,
     .crt-tab.active {
-        background: rgba(134, 239, 172, 0.16);
+        background: rgba(254, 57, 37, 0.25);
+        color: var(--orange);
         opacity: 1;
         font-weight: 700;
     }
@@ -254,10 +277,10 @@ body {
 
 /* Tarjetas clicables dentro de la terminal */
 .project-item {
-    border: 1px solid rgba(134, 239, 172, 0.35);
+    border: 1px solid rgba(254, 129, 65, 0.35);
     padding: 1rem 1.1rem;
     border-radius: 6px;
-    background: rgba(134, 239, 172, 0.04);
+    background: rgba(140, 3, 14, 0.16);
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
@@ -267,27 +290,27 @@ body {
 }
 
     .project-item:hover {
-        background: rgba(134, 239, 172, 0.16);
-        border-color: #86efac;
+        background: rgba(254, 57, 37, 0.26);
+        border-color: var(--vermilion);
         transform: translateX(4px);
     }
 
     .project-item h4 {
         font-size: 0.95rem;
         margin-bottom: 0.3rem;
-        color: #bbf7d0;
+        color: var(--white);
     }
 
     .project-item p {
         font-size: 0.8rem;
         line-height: 1.45;
-        opacity: 0.88;
+        color: rgba(255, 255, 255, 0.84);
     }
 
 .project-tags {
     margin-top: 0.55rem;
     font-size: 0.7rem;
-    opacity: 0.7;
+    color: var(--orange);
 }
 
 .open-case-badge {
@@ -295,18 +318,19 @@ body {
     font-weight: 700;
     white-space: nowrap;
     padding: 0.35rem 0.65rem;
-    border: 1px solid #86efac;
+    border: 1px solid var(--vermilion);
+    color: var(--orange);
     border-radius: 4px;
 }
 
-/* HUD flotante inferior */
+/* HUD flotante inferior en cristal oscuro sobre el degradado rojo/naranja */
 .station-hud {
     position: relative;
     z-index: 10;
     margin: auto auto 1rem;
-    background: var(--card-bg);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(17, 17, 21, 0.08);
+    background: var(--glass-dark);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
     border-radius: 16px;
     padding: 0.95rem 1.35rem;
     display: flex;
@@ -316,7 +340,7 @@ body {
     gap: 1rem;
     max-width: 880px;
     width: 100%;
-    box-shadow: 0 12px 32px rgba(17, 17, 21, 0.06);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
     transition: opacity 0.25s ease;
 }
 
@@ -324,17 +348,18 @@ body {
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--accent);
+    color: var(--orange);
 }
 
 .hud-info h2 {
     font-size: 1.1rem;
     font-weight: 700;
+    color: var(--white);
 }
 
 .hud-info p {
     font-size: 0.82rem;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.78);
 }
 
 .hud-controls {
@@ -345,19 +370,22 @@ body {
 }
 
 .rot-btn {
-    background: transparent;
-    border: 1px solid rgba(17, 17, 21, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: var(--white);
     padding: 0.38rem 0.7rem;
     border-radius: 999px;
     font-size: 0.74rem;
     font-weight: 600;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
     .rot-btn.active,
     .rot-btn:hover {
-        background: var(--text-dark);
-        color: #fff;
+        background: var(--white);
+        color: var(--black);
+        border-color: var(--white);
     }
 
 .tools-bar {
@@ -367,7 +395,7 @@ body {
     flex-direction: column;
     gap: 0.5rem;
     padding-top: 0.5rem;
-    border-top: 1px solid rgba(17, 17, 21, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
     transition: opacity 0.25s ease;
 }
 
@@ -375,7 +403,7 @@ body {
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.08em;
-    color: var(--text-muted);
+    color: rgba(255, 255, 255, 0.82);
 }
 
 .tools-list {
@@ -385,7 +413,7 @@ body {
     gap: 1rem;
     font-weight: 800;
     font-size: 0.92rem;
-    opacity: 0.85;
+    color: var(--white);
 }
 
 /* =========================================================
@@ -393,13 +421,13 @@ body {
    ========================================================= */
 .project-showcase {
     min-height: 100vh;
-    background-color: #ffffff;
-    color: var(--text-dark);
+    background-color: var(--white);
+    color: var(--black);
     padding: 2.2rem 3.5rem 4rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    border-top: 1px solid rgba(17, 17, 21, 0.08);
+    border-top: 2px solid var(--crimson);
 }
 
     .project-showcase.hidden {
@@ -411,26 +439,29 @@ body {
     justify-content: space-between;
     align-items: center;
     padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(17, 17, 21, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.06em;
-    color: var(--text-muted);
+    color: #52525b;
 }
 
 .back-monitor-btn {
     background: transparent;
-    border: 1px solid rgba(17, 17, 21, 0.2);
+    border: 1px solid var(--black);
+    color: var(--black);
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 700;
     cursor: pointer;
+    transition: all 0.2s ease;
 }
 
     .back-monitor-btn:hover {
-        background: var(--text-dark);
-        color: #fff;
+        background: var(--crimson);
+        color: var(--white);
+        border-color: var(--crimson);
     }
 
 .showcase-header {
@@ -447,7 +478,7 @@ body {
     font-size: clamp(2.8rem, 5.2vw, 4.8rem);
     line-height: 1.02;
     letter-spacing: -0.02em;
-    color: #3b1d7a;
+    color: var(--crimson);
 }
 
 .showcase-disciplines {
@@ -459,12 +490,13 @@ body {
     letter-spacing: 0.06em;
     text-transform: uppercase;
     margin-bottom: 1.1rem;
+    color: var(--vermilion);
 }
 
 .showcase-summary {
     font-size: 1.02rem;
     line-height: 1.55;
-    color: #27272a;
+    color: #18181b;
     margin-bottom: 1.4rem;
 }
 
@@ -474,12 +506,18 @@ body {
     font-weight: 800;
     letter-spacing: 0.06em;
     text-decoration: none;
-    color: var(--text-dark);
-    border-bottom: 2px solid var(--text-dark);
+    color: var(--black);
+    border-bottom: 2px solid var(--black);
     padding-bottom: 0.2rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Fila de 3 tarjetas visuales (como en la imagen) */
+    .showcase-cta:hover {
+        color: var(--vermilion);
+        border-color: var(--vermilion);
+    }
+
+/* Fila de 3 tarjetas visuales */
 .showcase-gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -493,10 +531,10 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    color: #fff;
+    color: var(--white);
     position: relative;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(17, 17, 21, 0.08);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
 }
 
     .gallery-card span {
@@ -530,6 +568,6 @@ body {
         flex-direction: row;
         overflow-x: auto;
         border-right: none;
-        border-bottom: 1px solid rgba(134, 239, 172, 0.2);
+        border-bottom: 1px solid rgba(254, 129, 65, 0.22);
     }
 }
