@@ -1,13 +1,130 @@
 <!doctype html>
-<html lang="en">
-  <head>
+<html lang="es">
+<head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>webpage</title>
-  </head>
-  <body>
-    <div id="app"></div>
+    <title>CRISTIAN ROJO — 3D, XR & Creative Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+          rel="stylesheet" />
+</head>
+<body>
+    <!-- Pista 3D (0vh a 300vh): Cubículo -> Zoom -> Pantalla del monitor -->
+    <div class="scroll-track" id="scroll-track">
+        <main class="sticky-stage">
+            <header class="mega-header" id="mega-header">
+                <h1 class="mega-title">
+                    <span>CRISTIAN</span>
+                    <span class="title-badge">3D</span>
+                    <span>ROJO</span>
+                </h1>
+            </header>
+
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="#work" id="nav-projects">PROYECTOS</a>
+                    <a href="#about">SOBRE MÍ</a>
+                    <a href="#skills">HABILIDADES</a>
+                    <a href="#reel">SHOWREEL</a>
+                </div>
+                <a href="mailto:cristian.r.tamayo@gmail.com" class="contact-link">HABLEMOS ↗</a>
+            </nav>
+
+            <section class="intro-copy" id="intro-copy">
+                <p>
+                    Diseñador digital y desarrollador multimedia creando experiencias inmersivas
+                    en <em>realidad virtual</em>, entornos 3D y productos interactivos.
+                </p>
+            </section>
+
+            <div id="canvas-container"></div>
+
+            <!-- Interfaz dentro del monitor 3D -->
+            <section class="monitor-overlay" id="monitor-overlay" aria-hidden="true">
+                <div class="crt-screen" id="crt-screen">
+                    <div class="crt-header">
+                        <span id="crt-path">CRONJO-OS v1.0 :: ESTACION_01</span>
+                        <button class="crt-close" id="crt-exit">[ ↑ SUBIR AL CUBÍCULO ]</button>
+                    </div>
+
+                    <div class="crt-body">
+                        <div class="crt-sidebar">
+                            <p class="crt-label">// ESTACIONES:</p>
+                            <button class="crt-tab active" data-station="0">&gt; 01. VR / AR & GAMES</button>
+                            <button class="crt-tab" data-station="1">&gt; 02. MODELADO 3D & ARCHVIZ</button>
+                            <button class="crt-tab" data-station="2">&gt; 03. AUDIOVISUAL & MOTION</button>
+                            <button class="crt-tab" data-station="3">&gt; 04. WEB & UX/UI</button>
+                        </div>
+
+                        <div class="crt-content" id="crt-content">
+                            <!-- Lista de proyectos clicables -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel flotante inferior del cubículo -->
+            <aside class="station-hud" id="station-hud">
+                <div class="hud-info">
+                    <span class="hud-tag" id="hud-tag">ESTACIÓN 01 / 04</span>
+                    <h2 id="hud-title">VR / AR & Videojuegos</h2>
+                    <p id="hud-desc">Gira el cubículo para elegir estación y haz scroll para entrar.</p>
+                </div>
+                <div class="hud-controls">
+                    <button class="rot-btn" data-angle="0">01. XR / Games</button>
+                    <button class="rot-btn" data-angle="1">02. 3D / ArchViz</button>
+                    <button class="rot-btn" data-angle="2">03. Audiovisual</button>
+                    <button class="rot-btn" data-angle="3">04. Web & UX</button>
+                </div>
+            </aside>
+
+            <footer class="tools-bar" id="tools-bar">
+                <span class="tools-label">CORE STACK — HAZ SCROLL PARA EXPLORAR LA PANTALLA:</span>
+                <div class="tools-list">
+                    <span>BLENDER</span>
+                    <span>UNITY 3D</span>
+                    <span>MAYA</span>
+                    <span>SUBSTANCE</span>
+                    <span>AFTER EFFECTS</span>
+                    <span>THREE.JS</span>
+                    <span>FIGMA</span>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Micrositio plano del proyecto (estilo editorial de tu referencia) -->
+    <section class="project-showcase hidden" id="project-showcase">
+        <div class="showcase-top-bar">
+            <span class="showcase-hint">↑ HAZ SCROLL HACIA ARRIBA PARA VOLVER AL MONITOR</span>
+            <button class="back-monitor-btn" id="back-to-monitor">← VOLVER AL MONITOR</button>
+        </div>
+
+        <div class="showcase-header">
+            <div class="showcase-title-col">
+                <h2 id="showcase-title">Título del Proyecto</h2>
+            </div>
+
+            <div class="showcase-meta-col">
+                <div class="showcase-disciplines" id="showcase-disciplines">
+                    <span>UNITY 3D</span>
+                    <span>C#</span>
+                    <span>VR DESIGN</span>
+                </div>
+                <p class="showcase-summary" id="showcase-summary">
+                    Descripción detallada del proyecto, el reto resuelto y las herramientas aplicadas.
+                </p>
+                <a href="#" target="_blank" class="showcase-cta" id="showcase-cta">VER DEMO / REPOSITORIO ↗</a>
+            </div>
+        </div>
+
+        <!-- Cuadrícula de 3 tarjetas visuales (como en la imagen de referencia) -->
+        <div class="showcase-gallery" id="showcase-gallery">
+            <!-- Se llena dinámicamente con 3 paneles visuales del proyecto -->
+        </div>
+    </section>
+
     <script type="module" src="/src/main.js"></script>
-  </body>
+</body>
 </html>
