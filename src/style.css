@@ -19,10 +19,8 @@ html {
 }
 
 body {
-    background-color: var(--black);
-    color: var(--white);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
+  background: #FFFFFF;
+  color: #000000;
 }
 
 /* Contenedor alto que habilita el scroll para hacer zoom al portal */
@@ -613,4 +611,23 @@ body {
     .showcase-gallery {
         grid-template-columns: 1fr;
     }
+}
+
+.wire-btn {
+  background: rgba(254, 57, 37, 0.18);
+  border: 1px solid var(--vermilion);
+  color: var(--orange);
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wire-btn.active,
+.wire-btn:hover {
+  background: var(--vermilion);
+  color: var(--white);
 }
